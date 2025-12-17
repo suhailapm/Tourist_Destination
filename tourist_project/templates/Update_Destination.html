@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update {{ destination.place_name}}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<form method="post" enctype="multipart/form-data" action="">
+  {% csrf_token %}
+
+    <table class="table">
+  <tbody>
+    <tr>
+      <th scope="col">Place Name:</th>
+        <td><input type="text" name="place_name"  value="{{ destination.place_name }}"></td>
+    </tr>
+  <tr>
+      <th scope="col">Weather:</th>
+        <td><input type="text" name="weather"     value="{{ destination.weather }}"></td>
+    </tr>
+  <tr>
+      <th scope="col">State:</th>
+        <td><input type="text" name="state"       value="{{ destination.state }}"></td>
+    </tr>
+  <tr>
+      <th scope="col">District:</th>
+        <td><input type="text" name="district"    value="{{ destination.district }}"></td>
+    </tr>
+  <tr>
+      <th scope="col">Google Map Link:</th>
+        <td><input type="url"  name="google_map_link" value="{{ destination.google_map_link }}"></td>
+    </tr>
+  <tr>
+      <th scope="col">Description:</th>
+        <td><textarea name="description">{{ destination.description }}</textarea></td>
+    </tr>
+  <tr>
+      <th scope="col">Image:</th>
+        <td><input type="file" name="image"></td>
+    </tr>
+  </tbody>
+
+    </table>
+    <div style="text-align:center;">
+  <button type="submit" class="btn btn-warning">Update</button>
+        </div>
+    <div style="padding-top:50px;text-align:center;">
+       <p> Back to Home <a href="/" class="btn btn-primary">Home</a></p>
+    </div>
+</form>
+</body>
+</html>
